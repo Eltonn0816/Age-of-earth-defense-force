@@ -8,7 +8,7 @@ public class TowerAttack : MonoBehaviour
 {
     public int damage;
    // public Transform Enemy;
-    public GameObject Projectile;
+    //public GameObject Projectile;
  
     // Start is called before the first frame update
     void Start()
@@ -25,7 +25,7 @@ public class TowerAttack : MonoBehaviour
            
         }
     }
-    //Instantiate(Projectile, transform.position, transform.rotation);9
+    //Instantiate(Projectile, transform.position, transform.rotation);
   
     // Update is called once per frame
     void Update()
