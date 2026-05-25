@@ -20,8 +20,6 @@ public class TowerPlacementSaver : MonoBehaviour
             Debug.Log("Position saved!!!!!!!!!!!!");
         }
     }
-    //new Vector3(Input.mousePosition.x, Input.mousePosition.y, 0); 
-    //this exists ^^^
 
     void Update()
     {

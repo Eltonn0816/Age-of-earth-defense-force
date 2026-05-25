@@ -1,33 +1,47 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using static Unity.VisualScripting.Icons;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class TowerAttack : MonoBehaviour
 {
-    public int damage;
-   // public Transform Enemy;
-    //public GameObject Projectile;
- 
-    // Start is called before the first frame update
+    public class Tower : MonoBehaviour
+    {
+        public GameObject projectilePrefab;
+        public float projectileSpeed = 5f;
+        private Collider2D target;
 
-    void Start()
-    {
-        
-    }
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
+        private void OnTriggerEnter2D(Collider2D other)
         {
-           
+            if (other.CompareTag("Enemy"))
+            {
+                target = other;
+                StartCoroutine(ShootAtTarget());
+            }
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Enemy"))
+            {
+                target = null;
+                StopCoroutine(ShootAtTarget());
+            }
+        }
+
+        private IEnumerator ShootAtTarget()
+        {
+            while (target != null)
+            {
+                GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+                Vector2 direction = (target.transform.position - transform.position).normalized;
+                projectile.GetComponent<Rigidbody2D>().velocity = direction * projectileSpeed;
+                yield return new WaitForSeconds(1f); // Adjust the shooting rate
+            }
         }
     }
-    //Instantiate(Projectile, transform.position, transform.rotation);
-  
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
+   
