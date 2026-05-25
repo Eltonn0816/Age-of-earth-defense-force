@@ -11,6 +11,7 @@ public class TowerAttack : MonoBehaviour
     //public GameObject Projectile;
  
     // Start is called before the first frame update
+
     void Start()
     {
         
@@ -19,9 +20,6 @@ public class TowerAttack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-          //  Vector3 direction = Enemy.position - transform.position;
-           // Quaternion rotation = Quaternion.LookRotation(direction);
-            // transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 5f);
            
         }
     }
