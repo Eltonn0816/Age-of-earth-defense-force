@@ -10,13 +10,13 @@ public class TowerPlacementSaver : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        tp = GetComponent<Towerplacement>();
+        
     }
     private void OnMouseOver()
     {
         if (Input.GetMouseButtonDown(0))
         {
-            tp.lastclicked = transform.position;
+            tp.lastclicked = transform.parent.position;
             Debug.Log("Position saved!!!!!!!!!!!!");
         }
     }
