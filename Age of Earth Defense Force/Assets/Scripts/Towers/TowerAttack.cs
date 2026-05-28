@@ -11,10 +11,11 @@ public class TowerAttack : MonoBehaviour
         public GameObject projectilePrefab;
         public float projectileSpeed = 5f;
         private Collider2D target;
-
+        public int Damage;
+        public float atspd;
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Enemy"))
+            if (other.CompareTag("Enemy"))  
             {
                 target = other;
                 StartCoroutine(ShootAtTarget());
@@ -38,7 +39,7 @@ public class TowerAttack : MonoBehaviour
                 GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
                 Vector2 direction = (target.transform.position - transform.position).normalized;
                 projectile.GetComponent<Rigidbody2D>().velocity = direction * projectileSpeed;
-                yield return new WaitForSeconds(1f); //shooting rate
+                yield return new WaitForSeconds(atspd); //shooting rate
             }
         }
     

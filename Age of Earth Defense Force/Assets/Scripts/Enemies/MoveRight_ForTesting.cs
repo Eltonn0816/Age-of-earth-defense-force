@@ -5,6 +5,7 @@ using UnityEngine;
 public class MoveRight_ForTesting : MonoBehaviour
 {
     public Rigidbody2D rb;
+    public float movespeedright;
     // Start is called before the first frame update
     void Start()
     {
@@ -14,6 +15,6 @@ public class MoveRight_ForTesting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.velocity = new Vector2(2, 0);
+        rb.velocity = new Vector2(movespeedright, 0);
     }
 }

@@ -19,12 +19,12 @@ public class CurrencyManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-      targetTime -= Time.deltaTime; 
-      if(targetTime <= 0)
+        targetTime -= Time.deltaTime;
+        if (targetTime <= 0)
         {
             MoneyNumber += increase;
-            targetTime = 0.15f; 
+            targetTime = 0.15f;
         }
-      MoneyValue.text = MoneyNumber.ToString();
+        MoneyValue.text = MoneyNumber.ToString();
     }
 }

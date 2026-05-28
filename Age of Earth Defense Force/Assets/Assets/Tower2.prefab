@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 4062852576530530431}
   - component: {fileID: 3282900006526612960}
   - component: {fileID: 9045990020182109650}
+  - component: {fileID: 8981452463808424401}
+  - component: {fileID: 416568198144622105}
   m_Layer: 0
   m_Name: 16 Bit Turret Sprites_5
   m_TagString: Untagged
@@ -120,6 +122,49 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 4
+--- !u!114 &8981452463808424401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5391438251747449129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2574d75bff2fc0042aa159fcabeb7e41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectilePrefab: {fileID: 5908027431447436654, guid: 438ff29153d3dfd498ce3f5b951ea3c2, type: 3}
+  projectileSpeed: 10
+  Damage: 18
+  atspd: 0.75
+--- !u!50 &416568198144622105
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5391438251747449129}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &7784024828581498894
 GameObject:
   m_ObjectHideFlags: 0
