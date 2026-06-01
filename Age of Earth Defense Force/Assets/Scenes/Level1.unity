@@ -458,7 +458,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SpawnTime: 0
   SpawnDelay: 2
-  EnemiesToSpawn: 10
+  EnemiesToSpawn: 1
   EnemyPrefab: {fileID: 2312664602872463154, guid: 40a292014e846bf4e9d34b16bae63fee, type: 3}
 --- !u!4 &79860121
 Transform:

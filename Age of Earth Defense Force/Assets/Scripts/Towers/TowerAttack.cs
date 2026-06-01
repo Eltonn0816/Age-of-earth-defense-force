@@ -11,8 +11,7 @@ public class TowerAttack : MonoBehaviour
 { 
         public GameObject projectilePrefab;
         public float projectileSpeed = 5f;
-        private Collider2D target;
-        public int Damage;
+        private Collider2D target; 
         public float atspd;
         private void OnTriggerEnter2D(Collider2D other)
         {

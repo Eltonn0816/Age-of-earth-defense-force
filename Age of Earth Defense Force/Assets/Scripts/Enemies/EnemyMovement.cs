@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float MovementSpeed = 1f;
-    [SerializeField] private MovementPath movepath; 
+    [SerializeField] private MovementPath movepath;
+    [SerializeField] private EnemyHealth health; 
     private Vector3 target; 
     private int waypoint;
+    
     private void Awake()
     {
+        health = GetComponent<EnemyHealth>();
         movepath = GameObject.Find("Path").GetComponent<MovementPath>(); //finds the path in the scene
     }
     private void OnEnable()
@@ -34,6 +37,13 @@ public class Enemy : MonoBehaviour
                 Destroy(gameObject);
                 //damage taken here
             }
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            health.TakeDamage(1);
         }
     }
 }
