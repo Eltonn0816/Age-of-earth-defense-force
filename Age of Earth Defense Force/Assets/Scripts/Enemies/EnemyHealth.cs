@@ -6,13 +6,19 @@ public class EnemyHealth : MonoBehaviour
 {
     public int MaxHealth;
     [SerializeField] protected int CurrentHealth;
-
+    public CurrencyManager money;
+    private void Start()
+    {
+        money = GameObject.Find("CurrencyManager").GetComponent<CurrencyManager>();
+    }
     public virtual void TakeDamage(int damage)
     {
         CurrentHealth -= damage;
         if(CurrentHealth <= 0)
         {
             Die();
+            money.MoneyNumber += 500;
+           
         }
     }
 
@@ -27,15 +33,15 @@ public class EnemyHealth : MonoBehaviour
 
 public class NormalEnemy : EnemyHealth
 {
-    private void Start()
-    { 
+    private void Awake()
+    {
         CurrentHealth = MaxHealth;
     }
 }
 
 public class HealthyEnemy : EnemyHealth 
 {
-    private void Start()
+    private void Awake()
     {
         CurrentHealth = MaxHealth; 
     }

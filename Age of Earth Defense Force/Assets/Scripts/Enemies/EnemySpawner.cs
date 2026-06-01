@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -8,21 +9,46 @@ public class EnemySpawner : MonoBehaviour
     public float SpawnDelay = 2f;
     public int EnemiesToSpawn = 1;
     public GameObject EnemyPrefab;
-    // Update is called once per frame
+    public EnemyHealth hp;
+    public WaveManagement wm;
+    private void Start()
+    {
+        wm = GameObject.Find("WaveManager").GetComponent<WaveManagement>();
+    }
     void Update()
     {
         SpawnTime -= Time.deltaTime;
-        if (SpawnTime <= 0 && EnemiesToSpawn >= 1)
+        int RandomizeEnemy = Random.Range(1, 3); //Generates 1 or 2 randomly
+        if (SpawnTime <= 0 && EnemiesToSpawn >= 1 && RandomizeEnemy == 1)
         {
             EnemiesToSpawn -= 1;
             SpawnTime = SpawnDelay;
-            EnemySpawn();
+            NormalEnemySpawn();
+        }
+        
+        else if (SpawnTime <= 0 && EnemiesToSpawn >= 1 && RandomizeEnemy == 2)
+        {
+            EnemiesToSpawn -= 1;
+            SpawnTime = SpawnDelay;
+            HealthyEnemySpawn();
+        }
+        else if(SpawnTime <= 0 && EnemiesToSpawn <= 0)
+        {
+            wm.Wave += 1;
+            EnemiesToSpawn = 10 + wm.Wave;
         }
     }
 
-    private void EnemySpawn()
+    private void NormalEnemySpawn()
     {
-        GameObject spawnedenemy = GameObject.Instantiate(EnemyPrefab);
-        spawnedenemy.transform.position = transform.position; 
+        EnemyHealth spawnedenemy = Instantiate(EnemyPrefab).GetComponent<NormalEnemy>();
+        spawnedenemy.transform.position = transform.position;
+
+    }
+    private void HealthyEnemySpawn()
+    {
+        EnemyHealth enemyspawned = Instantiate(EnemyPrefab).GetComponent<HealthyEnemy>();
+        enemyspawned.transform.position = transform.position;
+       
     }
 }

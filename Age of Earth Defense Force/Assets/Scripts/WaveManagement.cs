@@ -8,16 +8,16 @@ public class WaveManagement : MonoBehaviour
     public int Wave = 1;
     [SerializeField] private EnemySpawner spawner;
     public TextMeshProUGUI WaveText; 
+    public bool IsRoundOver = false;
     // Start is called before the first frame update
     void Start()
     {
-        spawner = GameObject.Find("WaveManager").GetComponent<EnemySpawner>();
+        spawner = GameObject.Find("EnemySpawner").GetComponent<EnemySpawner>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
         WaveText.text = Wave.ToString();
     }
 }
