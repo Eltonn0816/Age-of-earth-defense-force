@@ -2,10 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Path : MonoBehaviour
+public class MovementPath : MonoBehaviour
 {
     public GameObject[] Waypoints;
-    // Start is called before the first frame update
+    public Vector3 Getposition(int index)
+    {
+        return Waypoints[index].transform.position;
+    }
     void Start()
     {
         
