@@ -6,14 +6,14 @@ using UnityEngine;
 
 public class CurrencyManager : MonoBehaviour
 {
-    public int MoneyNumber = 000;
+    public int MoneyNumber;
     public TextMeshProUGUI MoneyValue;
     public float targetTime = 0;
     public int increase;
     // Start is called before the first frame update
     void Start()
     {
-        
+        MoneyNumber = 1000; 
     }
 
     // Update is called once per frame

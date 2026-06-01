@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
+using UnityEditor.Timeline;
 using UnityEngine;
 using static Unity.VisualScripting.Icons;
 using static UnityEngine.RuleTile.TilingRuleOutput;
@@ -36,7 +37,7 @@ public class TowerAttack : MonoBehaviour
         {
             while (target != null)
             {
-                GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+                GameObject projectile = Instantiate(projectilePrefab, transform.position, transform.rotation);
                 Vector2 direction = (target.transform.position - transform.position).normalized;
                 projectile.GetComponent<Rigidbody2D>().velocity = direction * projectileSpeed;
                 yield return new WaitForSeconds(atspd); //shooting rate
