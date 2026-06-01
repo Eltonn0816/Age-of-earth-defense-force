@@ -7,8 +7,10 @@ public class EnemyHealth : MonoBehaviour
     public int MaxHealth;
     [SerializeField] protected int CurrentHealth;
     public CurrencyManager money;
+    public EnemiesKilled killcount; 
     private void Start()
     {
+        killcount = GameObject.Find("EnemiesKilledTracker").GetComponent<EnemiesKilled>();
         money = GameObject.Find("CurrencyManager").GetComponent<CurrencyManager>();
     }
     public virtual void TakeDamage(int damage)
@@ -18,7 +20,7 @@ public class EnemyHealth : MonoBehaviour
         {
             Die();
             money.MoneyNumber += 500;
-           
+            killcount.Addenemykilled();
         }
     }
 

@@ -50,6 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 5
   CurrentHealth: 5
+  money: {fileID: 0}
+  killcount: {fileID: 0}
 --- !u!114 &2244545754417771245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,7 +64,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93822802bb3e7a74fb0f52bee524e530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MovementSpeed: 1
+  MovementSpeed: 2
   movepath: {fileID: 0}
   health: {fileID: 0}
 --- !u!58 &103041493762415178

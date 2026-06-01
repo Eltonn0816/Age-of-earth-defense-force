@@ -1,18 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class EnemiesKilled : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public int enemiesKilled;
+    public TextMeshProUGUI KillCountText; 
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+
+    }
+    public void Addenemykilled()
+    {
+        enemiesKilled += 1; 
+    }
+    private void Update()
+    {
+        KillCountText.text = enemiesKilled.ToString();
     }
 }

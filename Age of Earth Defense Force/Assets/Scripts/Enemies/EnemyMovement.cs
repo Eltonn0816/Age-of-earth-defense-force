@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    [SerializeField] private float MovementSpeed = 1f;
+    public float MovementSpeed = 1f;
     [SerializeField] private MovementPath movepath;
     [SerializeField] private EnemyHealth health; 
     private Vector3 target; 

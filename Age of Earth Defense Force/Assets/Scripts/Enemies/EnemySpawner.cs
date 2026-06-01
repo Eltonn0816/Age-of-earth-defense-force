@@ -11,8 +11,10 @@ public class EnemySpawner : MonoBehaviour
     public GameObject EnemyPrefab;
     public EnemyHealth hp;
     public WaveManagement wm;
+    public EnemyMovement em; 
     private void Start()
     {
+        em = GetComponent<EnemyMovement>();
         wm = GameObject.Find("WaveManager").GetComponent<WaveManagement>();
     }
     void Update()
@@ -36,6 +38,7 @@ public class EnemySpawner : MonoBehaviour
         {
             wm.Wave += 1;
             EnemiesToSpawn = 10 + wm.Wave;
+            em.MovementSpeed += 0.1f;
         }
     }
 
