@@ -43,6 +43,7 @@ public class EnemiesKilled : MonoBehaviour
     }
     private void Update()
     {
+        Savevalue();
         KillCountText.text = enemiesKilled.ToString();
     }
 }
